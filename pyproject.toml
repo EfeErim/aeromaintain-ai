@@ -62,7 +62,7 @@ files = ["src/aeromaintain"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
-# Hashed by the v5 lock and never edited (AGENTS.md), so their findings cannot be fixed.
+# Pinned by the v5 lock and never edited (docs/architecture.md), so their findings cannot be fixed.
 module = [
   "aeromaintain.models.rul",
   "aeromaintain.models.v4",
