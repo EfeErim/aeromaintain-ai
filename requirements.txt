@@ -1,6 +1,8 @@
 # Hosted demo only. Local work installs through pyproject.toml.
 numpy==2.4.6
 pandas==3.1.1
+# Pulled in by streamlit (pillow<14); pinned so a cached demo build cannot keep 12.x and its CVEs.
+pillow==13.0.0
 plotly==7.1.0
 pyarrow==26.0.1
 pydantic==2.14.3
