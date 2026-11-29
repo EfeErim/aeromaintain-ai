@@ -16,7 +16,7 @@ def _installed_distributions() -> dict[str, str]:
     observed = {
         name: distribution.version
         for distribution in distributions()
-        if (name := distribution.metadata.get("Name"))
+        if (name := distribution.name)
     }
     return dict(sorted(observed.items(), key=lambda item: item[0].casefold()))
 

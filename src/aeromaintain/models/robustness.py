@@ -52,7 +52,7 @@ SEED_METRICS = (
 def config_from_lock(lock: dict[str, Any]) -> ModelingConfig:
     """Rebuild the modeling settings a lock recorded; unknown keys are ignored."""
     known = {field.name for field in fields(ModelingConfig)}
-    values = {
+    values: dict[str, Any] = {
         name: tuple(value) if isinstance(value, list) else value
         for name, value in lock["config"]["modeling"].items()
         if name in known

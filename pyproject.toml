@@ -34,6 +34,7 @@ dev = [
   "pytest>=8.3.4",
   "pytest-cov>=6.0.0",
   "ruff>=0.9.2",
+  "mypy==2.4.1",
 ]
 lstm = [
   "torch>=2.5",
@@ -54,3 +55,21 @@ testpaths = ["tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+files = ["src/aeromaintain"]
+# pandas, scikit-learn and XGBoost ship no complete type information.
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Hashed by the v5 lock and never edited (AGENTS.md), so their findings cannot be fixed.
+module = [
+  "aeromaintain.models.rul",
+  "aeromaintain.models.v4",
+  "aeromaintain.models.v5",
+  "aeromaintain.data.ncmapss",
+  "aeromaintain.evaluation.v4",
+  "aeromaintain.evaluation.protocol",
+  "aeromaintain.evaluation.ledger",
+]
+ignore_errors = true

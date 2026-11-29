@@ -174,6 +174,8 @@ class ConditionNormalizer:
         return self
 
     def _nearest(self, scaled: np.ndarray) -> np.ndarray:
+        if self.centroids is None:
+            raise FeatureContractError("Normalizer must be fitted before transform")
         distance = np.linalg.norm(
             scaled[:, np.newaxis, :] - self.centroids[np.newaxis, :, :],
             axis=2,
@@ -190,6 +192,8 @@ class ConditionNormalizer:
     def normalized_frame(self, frame: pd.DataFrame) -> pd.DataFrame:
         """Return a copy whose sensors are standardized within their condition."""
         labels = self.labels(frame)
+        if self.sensor_mean is None or self.sensor_scale is None:
+            raise FeatureContractError("Normalizer must be fitted before transform")
         sensors = frame.loc[:, list(SENSOR_COLUMNS)].to_numpy(dtype=np.float64)
         result = frame.copy()
         result[list(SENSOR_COLUMNS)] = (
